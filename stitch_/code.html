@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Botanical Intelligence | Verdant Logic</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f2f0ed",
+                    "outline-variant": "#c1c8c2",
+                    "surface-container": "#efeeea",
+                    "tertiary": "#1f2825",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-primary-fixed": "#002114",
+                    "primary-fixed": "#b1f0ce",
+                    "surface-container-high": "#eae8e4",
+                    "surface": "#fbf9f5",
+                    "inverse-primary": "#95d4b3",
+                    "on-secondary-fixed": "#002113",
+                    "on-background": "#1b1c1a",
+                    "primary-container": "#00452e",
+                    "on-tertiary-fixed-variant": "#3f4945",
+                    "tertiary-fixed": "#dbe5df",
+                    "on-primary-container": "#76b394",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fbf9f5",
+                    "surface-container-highest": "#e4e2de",
+                    "surface-container-low": "#f5f3ef",
+                    "background": "#fbf9f5",
+                    "secondary-fixed": "#a0f4c8",
+                    "primary-fixed-dim": "#95d4b3",
+                    "tertiary-container": "#353e3a",
+                    "on-tertiary-container": "#9fa9a3",
+                    "secondary": "#0e6c4a",
+                    "surface-dim": "#dbdad6",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#1b1c1a",
+                    "inverse-surface": "#30312e",
+                    "on-primary-fixed-variant": "#0e5138",
+                    "outline": "#717973",
+                    "secondary-container": "#a0f4c8",
+                    "primary": "#002d1c",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e4e2de",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#414844",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#2c694e",
+                    "secondary-fixed-dim": "#85d7ad",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#bfc9c3",
+                    "on-secondary-container": "#19724f",
+                    "on-tertiary-fixed": "#151d1a",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fbf9f5]/80 glass-nav">
+<nav class="flex justify-between items-center max-w-7xl mx-auto px-8 py-6 w-full font-['Manrope'] tracking-tight antialiased">
+<div class="text-xl font-extrabold tracking-tighter text-[#002d1c] dark:text-emerald-50">
+                Botanical Intelligence
+            </div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="text-[#0e6c4a] font-bold border-b-2 border-[#0e6c4a] pb-1 hover:scale-105 transition-transform duration-300" href="#">Technology</a>
+<a class="text-[#002d1c]/70 hover:text-[#002d1c] transition-colors hover:scale-105 transition-transform duration-300" href="#">Grow Guide</a>
+<a class="text-[#002d1c]/70 hover:text-[#002d1c] transition-colors hover:scale-105 transition-transform duration-300" href="#">Shop</a>
+<a class="text-[#002d1c]/70 hover:text-[#002d1c] transition-colors hover:scale-105 transition-transform duration-300" href="#">Support</a>
+</div>
+<button class="bg-secondary text-on-secondary px-8 py-3 rounded-full font-bold hover:scale-105 active:scale-95 transition-all">
+                Order Now
+            </button>
+</nav>
+</header>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center overflow-hidden px-8 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center w-full py-20">
+<div class="md:col-span-6 z-10">
+<span class="inline-block py-1 px-4 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold tracking-widest mb-6">VERDANT LOGIC</span>
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold text-primary leading-tight tracking-tighter mb-8">
+                        Bring the <span class="text-secondary italic">Intelligence</span> of Nature into Your Home
+                    </h1>
+<p class="text-lg text-on-surface-variant max-w-lg mb-10 leading-relaxed">
+                        Verdant Logic combines high-precision sensors with organic growth algorithms to nurture your indoor garden while you sleep.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-secondary text-on-secondary px-10 py-5 rounded-xl font-bold text-lg hover:scale-105 transition-all shadow-lg shadow-secondary/10">Explore the System</button>
+<button class="bg-surface-container-high text-primary px-10 py-5 rounded-xl font-bold text-lg hover:scale-105 transition-all">Watch the Film</button>
+</div>
+</div>
+<div class="md:col-span-6 relative h-[600px]">
+<div class="absolute -right-20 -top-20 w-full h-full bg-surface-container-low rounded-[4rem] -rotate-6"></div>
+<img class="absolute inset-0 w-full h-full object-cover rounded-xl shadow-2xl z-10" data-alt="Modern minimalist living room featuring a sleek smart indoor plant grower with lush monsteras and ferns under soft warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLqjaUB35khUtG5RMB7wfp-rHOde-V1jAv7YzMyVTqNE8HvGLoq2v9Bxf_fmQGVm9oB2Q9FlwkHi0T_7NEI0Cm1GjRa0lUR73-rqpwct1HA253cLwquzDC5RqmCoPJ0Ev4SctNDtnHEQgLeydcqPLp0lLVbFkdPfFUE_-GRdwTSv4YUx7upw-2L5RW_-5HEcSmcGI_EbSuEOLT5RAQorokpSKGngVwS-_yL7iLIUxVEYusFo8DJFoojfcRAe8t5O27cs_aVRejvKsP"/>
+</div>
+</div>
+</section>
+<!-- Value Prop / How It Works -->
+<section class="bg-surface-container-low py-32">
+<div class="max-w-7xl mx-auto px-8">
+<div class="mb-20">
+<h2 class="font-headline text-4xl font-bold text-primary mb-4">Precision Cultivation</h2>
+<div class="w-24 h-1 bg-secondary rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:scale-105 transition-all duration-500">
+<div class="w-16 h-16 bg-primary-container text-on-primary-container rounded-2xl flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-3xl" data-icon="light_mode">light_mode</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-primary mb-4">Smart Spectrum LED</h3>
+<p class="text-on-surface-variant leading-relaxed">Mimics the precise wavelengths of solar transitions, optimizing photosynthesis from dawn till dusk.</p>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:scale-105 transition-all duration-500">
+<div class="w-16 h-16 bg-primary-container text-on-primary-container rounded-2xl flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-3xl" data-icon="water_drop">water_drop</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-primary mb-4">Autonomous Hydration</h3>
+<p class="text-on-surface-variant leading-relaxed">Roots receive moisture exactly when needed through our pressure-sensing irrigation network.</p>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:scale-105 transition-all duration-500">
+<div class="w-16 h-16 bg-primary-container text-on-primary-container rounded-2xl flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-3xl" data-icon="biotech">biotech</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-primary mb-4">Nutrient Synthesis</h3>
+<p class="text-on-surface-variant leading-relaxed">Real-time chemical analysis of soil composition ensures your plants never miss a single mineral.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Mobile App Section -->
+<section class="py-32 overflow-hidden">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="relative">
+<!-- Decorative circles -->
+<div class="absolute -z-10 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-3xl -top-20 -left-20"></div>
+<div class="bg-inverse-surface rounded-[3rem] p-4 shadow-2xl max-w-[320px] mx-auto border-8 border-surface-container-highest">
+<img class="rounded-[2rem] w-full" data-alt="Smartphone screen displaying a clean botanical management app with plant health charts, watering levels, and lush leaf photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWOENGtSFnfFkhEBsHHy_CdNCNhhtOdOfJh4KJzTaSGgjCQMP-X4seYnXQu6lBc8vmk0aGZB09ri7ZUuMMUfTqZMbuuM5Ga22GKez58O8mKmOhDswZOS_k-Eub8vhv29Hzhvjhm-N7j0t4peV6EFIGrBmSzvqcwXiz8rHhMsfyK8l1Ecu0voHkV-9tyk3C3FolRTGZdNnpi8po94yPxpeaJW8v_Hkgy5tzgUNwyDkA9hTC86Hs5-7xP4RtTVwUAYsMMkhTY7BCFv3u"/>
+</div>
+</div>
+<div>
+<h2 class="font-headline text-5xl font-bold text-primary mb-8 leading-tight">The Garden in Your Pocket</h2>
+<p class="text-lg text-on-surface-variant mb-10 leading-relaxed">
+                            Monitor every growth phase from anywhere. Receive intelligent notifications, adjust light intensity, and track the vitality of your indoor forest through a seamless, editorial-style interface.
+                        </p>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-1" data-icon="check_circle">check_circle</span>
+<div>
+<h4 class="font-bold text-primary">Growth Analytics</h4>
+<p class="text-on-surface-variant text-sm">Predictive modeling of leaf expansion and health scores.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-1" data-icon="check_circle">check_circle</span>
+<div>
+<h4 class="font-bold text-primary">Climate Controls</h4>
+<p class="text-on-surface-variant text-sm">Micro-adjust humidity and temperature for tropical species.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="bg-surface-container py-32">
+<div class="max-w-7xl mx-auto px-8 text-center mb-16">
+<h2 class="font-headline text-4xl font-bold text-primary">Cultivated Experiences</h2>
+</div>
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="bg-surface-container-lowest p-12 rounded-xl">
+<p class="text-xl text-primary font-medium italic mb-8">"The Verdant Logic system has completely transformed my dark studio apartment into a vibrant sanctuary. I finally have the 'green thumb' I always wanted."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a smiling woman in a bright room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArS76syq89SvT2hjGmjAUDOeLNLqVWW0Xq_yEk6LjWQpN73hBNrz9343zhKUAPpDxNdsLrvjO6g6k9Vrvlc0jQtgpunDKyXXY4zsEmrWbjnKwJshCSqfE58ke6-3rpxwTGMBmjukRCCWomyeVvS3Ec_EJYZsmL7glpzpLWcWVnZOqCyooGy4g0ogLQb8-2O3F_3K8PrdqrcPMPKnDa8DKFrrsnf1wLOIM8AANhnp_zC8yvtDaKN5S05dnJ9Is0kuksMs6AUUzQ1akI"/>
+</div>
+<div class="text-left">
+<h5 class="font-bold text-primary">Elena Rodriguez</h5>
+<p class="text-on-surface-variant text-sm">Architect</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-12 rounded-xl">
+<p class="text-xl text-primary font-medium italic mb-8">"As a tech enthusiast, I'm blown away by the sensor accuracy. The growth algorithms are legitimate—my orchids have never looked this healthy."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuh1KWb4q9p7ll--S7-PKINCcm6fE3jLS8A840ftpTQgMVktUlevK7wEsqsQ-gRdL4Ftqdn3xy3NpGPQYVFcwj0EQWDKiShf4N4zvigVBifGPIbnK3Q6kNYfeqksJ49X9MzWPrnVuo0D8mf89TIfPQHOEYdBC8Ar0hhK4xfuVMgP6EeieRZrBMvXh9_p0c2UBe2RSAJ4ZeP3mFi8LNxHbkUiOZxBX-WQ0Y1yuatAevVd_QWV-KpcEq88pEFIF3gQnCof-73mz0A6kQ"/>
+</div>
+<div class="text-left">
+<h5 class="font-bold text-primary">Marcus Thorne</h5>
+<p class="text-on-surface-variant text-sm">Software Engineer</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 px-8">
+<div class="max-w-5xl mx-auto bg-primary text-on-primary rounded-[3rem] p-16 text-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="Macro photography of fern leaves with soft focus and artistic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATw9msYmqkwdrvLQl790AoUVw6gl8aU35bhOq1js8WArbPE4eK-ns5M67hbIkKANsUDsWNUXTA7KsyrerxVF5ow9sJLcEFDSh3LLSxiSlQjfSq1_hkcqxf4qIj0KBI9gN81zHG0SDc-mt3i4nY_24gXUglcfu_1CfjjPD4oBJ_xjQziDS1k2gILURSK0whJ4BLhJK6quiMCr4SsF7Q7cE7qk7VG-g_yoVbhLGMJgl8Mn2giIJasLhD3KP87ozj11SRqBR8gPy-yqUh"/>
+</div>
+<div class="relative z-10">
+<h2 class="font-headline text-5xl font-extrabold mb-8">Ready to grow your sanctuary?</h2>
+<p class="text-on-primary-container text-xl mb-12 max-w-2xl mx-auto">Join over 10,000 indoor gardeners who have traded guesswork for intelligence.</p>
+<button class="bg-secondary text-on-secondary px-12 py-6 rounded-full font-bold text-xl hover:scale-105 transition-all">Start Your Indoor Forest</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#fbf9f5] dark:bg-emerald-950 font-['Inter'] text-sm leading-relaxed">
+<div class="bg-emerald-100/30 dark:bg-emerald-900/20 pt-20 pb-12">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto px-8 w-full">
+<div>
+<span class="text-lg font-bold text-[#002d1c] dark:text-emerald-50 mb-4 block">Botanical Intelligence</span>
+<p class="text-[#002d1c]/60 mb-6">Designing the intersection of Silicon and Soil.</p>
+</div>
+<div>
+<h4 class="font-bold text-primary mb-6">Quick Links</h4>
+<div class="flex flex-col space-y-4">
+<a class="text-[#002d1c]/60 hover:text-[#0e6c4a]" href="#">Technology</a>
+<a class="text-[#002d1c]/60 hover:text-[#0e6c4a]" href="#">Shop</a>
+<a class="text-[#002d1c]/60 hover:text-[#0e6c4a]" href="#">Shipping Info</a>
+<a class="text-[#002d1c]/60 hover:text-[#0e6c4a]" href="#">Support</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-primary mb-6">Company</h4>
+<div class="flex flex-col space-y-4">
+<a class="text-[#002d1c]/60 hover:text-[#0e6c4a]" href="#">Sustainability Report</a>
+<a class="text-[#002d1c]/60 hover:text-[#0e6c4a]" href="#">Newsletter</a>
+<a class="text-[#002d1c]/60 hover:text-[#0e6c4a]" href="#">Instagram</a>
+<a class="text-[#002d1c]/60 hover:text-[#0e6c4a]" href="#">LinkedIn</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-primary mb-6">Legal</h4>
+<div class="flex flex-col space-y-4">
+<a class="text-[#002d1c]/60 hover:text-[#0e6c4a]" href="#">Privacy Policy</a>
+<a class="text-[#002d1c]/60 hover:text-[#0e6c4a]" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-20 pt-8 border-t border-primary/5 text-center text-[#002d1c]/40">
+                © 2024 Botanical Intelligence. Cultivating the future of indoor growth.
+            </div>
+</div>
+</footer>
+</body></html>
