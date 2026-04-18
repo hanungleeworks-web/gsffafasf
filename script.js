@@ -1,158 +1,127 @@
 /* =====================================================
-   script.js — Botanical Intelligence 인터랙션 스크립트
+   script.js — Botanical Intelligence 다크 에디토리얼 인터랙션
 ===================================================== */
 
-// ---- 1. 네비게이션: 스크롤 시 그림자 추가 ----
-const navHeader = document.getElementById('mainNav');
+// ---- 1. 스크롤 퍼센트 업데이트 ----
+const pctEl = document.getElementById('scrollPct');
 window.addEventListener('scroll', () => {
-  navHeader.classList.toggle('scrolled', window.scrollY > 20);
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = total > 0 ? Math.round((window.scrollY / total) * 100) : 0;
+  if (pctEl) pctEl.textContent = pct + '%';
 }, { passive: true });
 
-// ---- 2. 햄버거 메뉴 토글 (모바일) ----
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
-hamburger.addEventListener('click', () => {
-  mobileMenu.classList.toggle('open');
-  const icon = hamburger.querySelector('.material-symbols-outlined');
-  icon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
-});
+// ---- 2. Fade-up 애니메이션 ----
+const fades = document.querySelectorAll('.feat-item, .stat-blk, .review-card, .app-left, .phone-dark');
+fades.forEach(el => el.classList.add('fade-up'));
 
-// 모바일 메뉴 링크 클릭 시 닫기
-document.querySelectorAll('.mobile-link').forEach(link => {
-  link.addEventListener('click', () => {
-    mobileMenu.classList.remove('open');
-    hamburger.querySelector('.material-symbols-outlined').textContent = 'menu';
-  });
-});
-
-// ---- 3. 스크롤 Fade-Up 애니메이션 (Intersection Observer) ----
-const fadeEls = document.querySelectorAll('.fade-up');
-const fadeObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
+const fadeObs = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
     if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      fadeObserver.unobserve(entry.target); // 한 번만 실행
+      // 약간의 딜레이로 순차적 등장
+      const siblings = [...entry.target.parentElement.children];
+      const idx = siblings.indexOf(entry.target);
+      setTimeout(() => entry.target.classList.add('visible'), idx * 80);
+      fadeObs.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+}, { threshold: 0.15 });
 
-fadeEls.forEach(el => fadeObserver.observe(el));
+fades.forEach(el => fadeObs.observe(el));
 
-// ---- 4. 숫자 카운트업 애니메이션 (통계 배너) ----
-const statNumbers = document.querySelectorAll('.stat-number');
-
-const countObserver = new IntersectionObserver((entries) => {
+// ---- 3. 카운트업 애니메이션 (통계) ----
+const counters = document.querySelectorAll('.stat-big');
+const cntObs = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     const el = entry.target;
     const target = parseInt(el.dataset.target, 10);
-    const duration = 1800; // ms
-    const startTime = performance.now();
-
+    const dur = 1600;
+    const start = performance.now();
     const tick = (now) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // easeOutExpo 커브
-      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 4); // easeOutQuart
       el.textContent = Math.round(eased * target);
-      if (progress < 1) requestAnimationFrame(tick);
+      if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-    countObserver.unobserve(el);
+    cntObs.unobserve(el);
   });
 }, { threshold: 0.4 });
+counters.forEach(el => cntObs.observe(el));
 
-statNumbers.forEach(el => countObserver.observe(el));
+// ---- 4. 메뉴 버튼 (미니 오버레이) ----
+const menuBtn = document.getElementById('menuBtn');
+let menuOpen = false;
 
-// ---- 5. 활성 네비게이션 링크 하이라이트 (스크롤 기반) ----
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+// 간단한 메뉴 오버레이 동적 생성
+const overlay = document.createElement('div');
+overlay.style.cssText = `
+  position: fixed; inset: 0; background: rgba(0,0,0,0.97);
+  z-index: 200; display: none; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2rem;
+`;
+overlay.innerHTML = `
+  <button id="closeMenu" style="position:absolute;top:2rem;right:2rem;background:none;color:rgba(255,255,255,0.5);font-size:1.5rem;cursor:pointer;">✕</button>
+  ${['Technology','Grow Guide','Shop','Support'].map(item =>
+    `<a href="#" style="font-family:'Manrope',sans-serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:800;color:rgba(255,255,255,0.85);letter-spacing:-0.04em;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">${item}</a>`
+  ).join('')}
+`;
+document.body.appendChild(overlay);
 
-const sectionObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${entry.target.id}`) {
-          link.classList.add('active');
-        }
-      });
-    }
-  });
-}, { threshold: 0.35 });
-
-sections.forEach(s => sectionObserver.observe(s));
-
-// ---- 6. 부드러운 스크롤 (앵커 링크) ----
-document.querySelectorAll('a[href^="#"], button[data-href^="#"]').forEach(el => {
-  el.addEventListener('click', (e) => {
-    const href = el.getAttribute('href') || el.dataset.href;
-    const target = document.querySelector(href);
-    if (target) {
-      e.preventDefault();
-      const offset = 80; // 고정 헤더 높이
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  });
+menuBtn.addEventListener('click', () => {
+  menuOpen = true;
+  overlay.style.display = 'flex';
 });
-
-// ---- 7. 특징 카드 — 마우스 기울기 효과 ----
-document.querySelectorAll('.feature-card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -5;
-    const rotateY = ((x - centerX) / centerX) * 5;
-    card.style.transform =
-      `translateY(-8px) scale(1.01) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-  });
+document.getElementById('closeMenu').addEventListener('click', () => {
+  menuOpen = false;
+  overlay.style.display = 'none';
 });
-
-// ---- 8. CTA 섹션 — 배경 파티클 (가볍게) ----
-(function createParticles() {
-  const cta = document.querySelector('.cta-section');
-  if (!cta) return;
-  for (let i = 0; i < 8; i++) {
-    const dot = document.createElement('div');
-    const size = Math.random() * 6 + 3;
-    dot.style.cssText = `
-      position: absolute;
-      width: ${size}px;
-      height: ${size}px;
-      border-radius: 50%;
-      background: rgba(160,244,200,${Math.random() * 0.3 + 0.1});
-      left: ${Math.random() * 100}%;
-      top: ${Math.random() * 100}%;
-      pointer-events: none;
-      animation: particleDrift ${6 + Math.random() * 6}s ease-in-out infinite;
-      animation-delay: ${Math.random() * 4}s;
-    `;
-    cta.appendChild(dot);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menuOpen) {
+    menuOpen = false;
+    overlay.style.display = 'none';
   }
+});
 
-  // 파티클 드리프트 키프레임 동적 주입
-  const style = document.createElement('style');
-  style.textContent = `
-    @keyframes particleDrift {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.5; }
-      50%       { transform: translateY(-24px) scale(1.3); opacity: 1; }
-    }
-  `;
-  document.head.appendChild(style);
-})();
+// ---- 5. 마우스 포지션에 따른 미묘한 궤도 기울기 ----
+const orbitStage = document.querySelector('.orbit-stage');
+if (orbitStage) {
+  document.addEventListener('mousemove', (e) => {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    const dx = (e.clientX - cx) / cx;
+    const dy = (e.clientY - cy) / cy;
+    orbitStage.style.transform = `rotate(${orbitStage._rotation || 0}deg) perspective(800px) rotateX(${dy * -8}deg) rotateY(${dx * 8}deg)`;
+  }, { passive: true });
+}
 
-// ---- 9. 페이지 로드 완료 후 히어로 텍스트 즉시 표시 ----
-window.addEventListener('DOMContentLoaded', () => {
-  setTimeout(() => {
-    document.querySelectorAll('.hero .fade-up').forEach(el => {
-      el.classList.add('visible');
+// ---- 6. 업로드 박스 드래그 앤 드롭 시각 효과 ----
+const uploadBox = document.querySelector('.upload-box');
+if (uploadBox) {
+  ['dragover', 'dragenter'].forEach(evt => {
+    uploadBox.addEventListener(evt, (e) => {
+      e.preventDefault();
+      uploadBox.style.background = 'rgba(61,220,132,0.12)';
+      uploadBox.style.borderColor = 'rgba(61,220,132,0.4)';
     });
-  }, 100);
+  });
+  ['dragleave', 'drop'].forEach(evt => {
+    uploadBox.addEventListener(evt, () => {
+      uploadBox.style.background = '';
+      uploadBox.style.borderColor = '';
+    });
+  });
+}
+
+// ---- 7. 히어로 헤드라인 글자 등장 효과 ----
+window.addEventListener('DOMContentLoaded', () => {
+  const headline = document.querySelector('.display-hero');
+  if (!headline) return;
+  headline.style.opacity = '0';
+  headline.style.transform = 'translateY(20px)';
+  headline.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+  setTimeout(() => {
+    headline.style.opacity = '1';
+    headline.style.transform = 'translateY(0)';
+  }, 400);
 });
